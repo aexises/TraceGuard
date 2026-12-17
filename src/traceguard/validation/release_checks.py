@@ -16,11 +16,12 @@ from traceguard.tools.filesystem import read_confined, write_confined
 from traceguard.validation.release_assurance import source_digest
 
 
-def run(command: list[str], *, root: Path) -> None:
+def run(command: list[str], *, root: Path, description: str | None = None) -> None:
     # Scanner diagnostics can contain source material; keep them private, even on errors.
     result = subprocess.run(command, cwd=root, capture_output=True, timeout=900)
     if result.returncode:
-        raise RuntimeError(f"{Path(command[0]).name} failed (status {result.returncode})")
+        stage = description or Path(command[0]).name
+        raise RuntimeError(f"{stage} failed (status {result.returncode})")
 
 
 def extract_scanner(archive: bytes, digest: str, destination: Path) -> Path:
@@ -153,7 +154,11 @@ def scan(root: Path, output: Path, *, archive_path: Path | None = None) -> None:
             "-r",
             str(requirements),
         ]
-        run([*audit, "-f", "json", "-o", str(output / f"{profile}-advisories.json")], root=root)
+        run(
+            [*audit, "-f", "json", "-o", str(output / f"{profile}-advisories.json")],
+            root=root,
+            description=f"{profile} dependency audit ({profile}-advisories.json)",
+        )
         run([*audit, "-f", "cyclonedx-json", "-o", str(output / f"{profile}-sbom.json")], root=root)
     if source_digest(root) != before:
         raise ValueError("governed source changed during scanning")
