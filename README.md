@@ -45,7 +45,7 @@ See the [security model](docs/security_framework.md) for the trust assumptions o
 
 ## Try it locally
 
-From a checkout, use Python 3.11+ and the committed dependency lock:
+From a checkout, use Python 3.11.5+ and the committed dependency lock:
 
 ```bash
 python3 -m venv .venv

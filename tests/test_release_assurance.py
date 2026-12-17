@@ -127,7 +127,10 @@ def test_scanner_checksum_checked_before_extraction(tmp_path):
         extract_scanner(archive, hashlib.sha256(archive).hexdigest(), tmp_path)
 
 
-def test_scanner_failure_does_not_echo_source(monkeypatch, tmp_path):
+@pytest.mark.parametrize(
+    "description", [None, "all-extras dependency audit (all-extras-advisories.json)"]
+)
+def test_scanner_failure_does_not_echo_source(monkeypatch, tmp_path, description):
     monkeypatch.setattr(
         subprocess,
         "run",
@@ -136,8 +139,9 @@ def test_scanner_failure_does_not_echo_source(monkeypatch, tmp_path):
         ),
     )
     with pytest.raises(RuntimeError) as error:
-        run(["scanner"], root=tmp_path)
+        run(["scanner"], root=tmp_path, description=description)
     assert "sensitive" not in str(error.value)
+    assert (description or "scanner") in str(error.value)
 
 
 def test_shallow_history_removes_previous_success_and_fails(monkeypatch, tmp_path):

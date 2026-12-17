@@ -6,7 +6,7 @@ security controls; your application supplies the agent loop and approved tasks.
 
 ## 1. Install from the repository
 
-Use Python 3.11+ and `uv==0.13.1`. From the repository root:
+Use Python 3.11.5+ and `uv==0.13.1`. From the repository root:
 
 ```bash
 python3 -m venv .venv

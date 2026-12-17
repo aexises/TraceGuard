@@ -18,7 +18,7 @@ authority, execution, isolation and release boundaries.
 
 ## Commands
 
-Use Python 3.11+, `uv==0.13.1` and the committed lock. Bootstrap build dependencies with
+Use Python 3.11.5+, `uv==0.13.1` and the committed lock. Bootstrap build dependencies with
 `uv sync --locked --extra dev --no-install-project`, then install the package with
 `uv sync --locked --extra dev --no-build-isolation --no-editable`.
 
